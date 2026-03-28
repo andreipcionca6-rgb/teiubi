@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tot eu te iubesc mai mult 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #5a0f2e, #2b0018);
+  color: #f5c6d6;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+/* inimioare */
+.heart {
+  position: fixed;
+  top: -20px;
+  color: #ff4d88;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* tabel */
+table {
+  margin: auto;
+  border-collapse: collapse;
+  font-size: 40px;
+}
+
+td {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #f5c6d6;
+  text-align: center;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<a href="../index.html" style="color:purple;">⬅ Back to First Page</a>
+
+<p>A doua pagina 💖</p>
+
+<h2>X și 0 ❤️</h2>
+
+<table>
+<tr>
+  <td onclick="play(this)"></td>
+  <td onclick="play(this)"></td>
+  <td onclick="play(this)"></td>
+</tr>
+<tr>
+  <td onclick="play(this)"></td>
+  <td onclick="play(this)"></td>
+  <td onclick="play(this)"></td>
+</tr>
+<tr>
+  <td onclick="play(this)"></td>
+  <td onclick="play(this)"></td>
+  <td onclick="play(this)"></td>
+</tr>
+</table>
+
+<script>
+let current = "X";
+
+function play(cell) {
+  if (cell.innerHTML !== "") return;
+
+  if (current === "X") {
+    cell.innerHTML = "X";
+
+    if (checkWin("X")) {
+      alert("You won my heart ❤️");
+      return;
+    }
+
+    current = "O";
+    setTimeout(aiMove, 500);
+  }
+}
+
+function aiMove() {
+  let cells = document.getElementsByTagName("td");
+  let empty = [];
+
+  for (let i = 0; i < cells.length; i++) {
+    if (cells[i].innerHTML === "") {
+      empty.push(i);
+    }
+  }
+
+  if (empty.length === 0) return;
+
+  let index = empty[Math.floor(Math.random() * empty.length)];
+  cells[index].innerHTML = "O";
+
+  if (checkWin("O")) {
+    alert("Slabut 😏");
+    return;
+  }
+
+  current = "X";
+}
+
+function checkWin(player) {
+  let cells = document.getElementsByTagName("td");
+
+  let combos = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  for (let combo of combos) {
+    if (
+      cells[combo[0]].innerHTML === player &&
+      cells[combo[1]].innerHTML === player &&
+      cells[combo[2]].innerHTML === player
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/* inimioare */
+for (let i = 0; i < 40; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 5 + 3) + "s";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>

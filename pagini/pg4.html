@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Stiu ca o faci 💖</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+.star {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% {opacity: 0.2;}
+  50% {opacity: 1;}
+}
+
+#text {
+  font-size: 22px;
+  width: 60%;
+  margin: auto;
+  line-height: 1.8;
+  margin-top: 80px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  background: white;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,50%,100% {opacity:1;}
+  25%,75% {opacity:0;}
+}
+
+.heart {
+  position: fixed;
+  color: red;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from {transform: translateY(100vh); opacity:1;}
+  to {transform: translateY(-10vh); opacity:0;}
+}
+
+#poza {
+  display: none;
+  width: 250px;
+  border-radius: 20px;
+  margin: 20px auto;
+  animation: fadeIn 3s forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:scale(0.8);}
+  to {opacity:1; transform:scale(1);}
+}
+
+#replay {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="../index.html" style="color:purple; font-size:20px;">
+⬅ Back To The First Page
+</a>
+
+<p><i>Ultima pagina… 💖</i></p>
+
+<!-- audio -->
+<audio id="muzica">
+  <source src="../muzica/final.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="typingSound" src="../muzica/tastatura.mp3"></audio>
+
+<div id="text"></div>
+
+<img id="poza" src="../poze/noi.jpg">
+
+<div id="final" style="display:none; font-size:40px; margin-top:40px;">
+Te iubesc ❤️
+</div>
+
+<button onclick="startAll()" style="position:fixed; top:50px; left:50px;">
+START &lt;3
+</button>
+
+<button id="replay" onclick="location.reload()">Replay</button>
+
+<script>
+// stele
+for(let i=0;i<100;i++){
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random()*100+"vw";
+  star.style.top = Math.random()*100+"vh";
+  star.style.animationDuration = (Math.random()*3+1)+"s";
+  document.body.appendChild(star);
+}
+
+const mesaj = `Iubirea mea,
+
+De când ai apărut în viața mea, totul s-a schimbat.
+Zilele mele au devenit mai frumoase,
+iar eu mai fericit.
+
+Îți mulțumesc că ești lângă mine,
+că mă faci să zâmbesc și că îmi dai un motiv să fiu mai bun.
+
+Nu există nimic pe lumea asta ce aș schimba la tine.
+Ești perfectă pentru mine exact așa cum ești.
+
+Te iubesc mai mult decât pot exprima în cuvinte ❤️`;
+
+let i = 0;
+const speed = 35;
+
+// text animat
+function scrieText(){
+  if(i < mesaj.length){
+    document.getElementById("text").innerHTML = 
+      mesaj.substring(0,i) + '<span class="cursor"></span>';
+
+    if(i % 2 === 0){
+      let s = document.getElementById("typingSound");
+      s.currentTime = 0;
+      s.play().catch(()=>{});
+    }
+
+    i++;
+    setTimeout(scrieText, speed);
+  } else {
+    document.getElementById("text").innerHTML = mesaj;
+
+    setTimeout(()=>document.getElementById("poza").style.display = "block", 1000);
+    setTimeout(()=>document.getElementById("final").style.display = "block", 3000);
+    setTimeout(()=>document.getElementById("replay").style.display = "block", 5000);
+  }
+}
+
+// inimioare
+function hearts(){
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = (Math.random()*20+10)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+
+// start
+function startAll(){
+  document.getElementById("muzica").play().catch(()=>{});
+  scrieText();
+  setInterval(hearts, 300);
+}
+</script>
+
+</body>
+</html>

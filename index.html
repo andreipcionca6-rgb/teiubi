@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Te iubesc mult ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #5a0f2e, #2b0018);
+  color: #f5c6d6;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* inimioare */
+.heart {
+  position: fixed;
+  top: -20px;
+  color: #ff4d88;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* layout imagini */
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 20px;
+}
+
+img {
+  width: 200px;
+  height: 150px;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Te iubesc mult 💖</h1>
+
+<p><b>Me wove you ya silly cat 🐱</b></p>
+
+<p>
+Te-am întâlnit într-o clipă care nu știa de timp,<br>
+ca o lumină strecurată printre gânduri,<br>
+și de atunci lumea are altă formă…<br><br>
+
+Nu știu dacă stelele s-au aprins pentru noi,<br>
+dar știu că fiecare noapte<br>
+îți poartă respirația în tăcere.<br><br>
+
+Ești începutul fără teamă<br>
+și sfârșitul pe care nu-l vreau niciodată.<br><br>
+
+Dacă ar fi să aleg o eternitate,<br>
+aș alege doar clipa în care mă privești<br>
+și știu că sunt acasă ❤️
+</p>
+
+<hr>
+
+<h2>Vrei să fii soția mea? 💍</h2>
+
+<input type="text" id="fname" placeholder="Răspunsul tău..." />
+<button id="submitBtn">Trimite</button>
+
+<br><br>
+
+<audio controls>
+  <source src="muzica/teiub.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <a href="https://medium.com/@sebastianvettel/100-reasons-why-i-love-you-6f9e2a707318">
+    <img src="poze/poza.jpg">
+  </a>
+
+  <a href="https://www.youtube.com/watch?v=yJSiUm6jvI0">
+    <img src="poze/poza2.jpg">
+  </a>
+
+  <a href="https://www.psychologytoday.com/us/blog/between-you-and-me/202209/what-is-love">
+    <img src="poze/poza3.jpg">
+  </a>
+</div>
+
+<br>
+
+<a href="pagini/pg2.html">TE IUBESC</a> |
+<a href="pagini/pg3.html">TE IUBESC</a> |
+<a href="pagini/pg4.html">TE IUBESC</a>
+
+<script>
+// inimioare
+for (let i = 0; i < 40; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 5 + 3) + "s";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+}
+
+// buton
+document.getElementById("submitBtn").addEventListener("click", function() {
+  let text = document.getElementById("fname").value.toLowerCase();
+
+  if (text === "nu") {
+    alert("That's not nice...");
+    window.location.href = "https://www.youtube.com/watch?v=Aq5WXmQQooo";
+  } else {
+    alert("WE GONNA LIVE A HAPPY LIFE YIPPEEEEE ❤️");
+    document.getElementById("fname").value = "me wove you";
+  }
+});
+</script>
+
+</body>
+</html>
